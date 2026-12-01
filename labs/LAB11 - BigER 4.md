@@ -183,7 +183,7 @@ Vamos a resolver el ejemplo del **falso ternario** que vimos en el Tema 5. En el
 
 Antes de escribir nada, piensa: ¿con qué se relaciona el aula? ¿Con el profesor? ¿Con la asignatura? ¿O con la pareja?
 
-Modela el encargo docente como una entidad asociativa llamada **Encargo_Docente**, con sus dos relaciones asociativas, y relaciónala con **Aula** mediante la relación **se_imparte_en**, de forma que se visualice así:
+Modela el encargo docente como una entidad asociativa llamada **Encargo_Docente**, con sus dos relaciones asociativas (_imparte_ y _corresponde_a_), y relaciónala con **Aula** mediante la relación **se_imparte_en**, de forma que se visualice así:
 
 ![](../imgs/BD%20-%20BigER%20Ternaria%20Falsa.png)
 

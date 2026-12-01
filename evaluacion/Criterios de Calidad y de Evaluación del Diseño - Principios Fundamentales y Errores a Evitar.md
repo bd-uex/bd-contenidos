@@ -375,6 +375,38 @@ Las restricciones de **totalidad/parcialidad** y **disyunción/solapamiento** de
     
 - ❌ **Incorrecto (L21)**: Marcar la especialización como (total overlapping o partial disjoint o partial overlapping) si todo empleado debe tener una y solo una de esas jornadas.
 
+#### 3.6 Principio sobre Entidades Asociativas ✨
+
+##### Principio 29: Usa la Entidad Asociativa Cuando, y Solo Cuando, una Pareja Tiene que Relacionarse con Otras Entidades (L22, L23) 🔗
+
+Una entidad asociativa convierte una relación M:N en una entidad para que pueda relacionarse a su vez con otras entidades (Principio 23). Su clave es **únicamente la combinación de las claves de las entidades que asocia**: no tiene identificador propio, y cada pareja solo puede aparecer una vez.
+
+**Usarla cuando no corresponde (Fallo L22).** Modelar como entidad asociativa algo que tiene un **identificador propio según los requisitos** (un código de pedido, un número de factura, un localizador...) es un error leve. Lo que se está modelando es una entidad normal, cuya clave es ese identificador, y que se relaciona con las demás entidades mediante relaciones normales. Además, la asociativa suele impedir guardar lo que pide el enunciado, porque solo admite una ocurrencia por cada pareja.
+
+- ✅ **Correcto**: `Pedido` como entidad fuerte, con su clave `codigo_pedido` y dos relaciones 1:N: `realiza`, con `Cliente`, y `pedido_a`, con `Restaurante`.
+- ❌ **Incorrecto (L22)**: `Pedido` como entidad asociativa entre `Cliente` y `Restaurante`. Su clave sería `{id_cliente, codigo_restaurante}`, así que el código del pedido dejaría de ser su clave, y cada cliente solo podría hacer un pedido a cada restaurante.
+
+**No usarla cuando corresponde (Fallo L23).** Cuando una relación M:N cuya pareja no se repite tiene que relacionarse con otra entidad, debe convertirse en una entidad asociativa. No hacerlo, representando esa información de otra forma, es un error leve. Las formas más habituales son:
+
+- Convertirla en una **entidad fuerte con una clave inventada**: la clave real es la pareja, y la clave inventada permitiría repetirla.
+- Convertirla en una **entidad débil de las dos entidades sin clave parcial**: identifica bien cada ocurrencia, pero una entidad débil necesita una clave parcial, y la construcción que corresponde es la asociativa.
+- **Conectar la otra entidad con uno de los participantes**, en lugar de con la pareja: se pierde para qué pareja vale el dato.
+
+Con el ejemplo de la autoría y el agente del Principio 24:
+
+- ✅ **Correcto**: `Autoria` como entidad asociativa entre `Autor` y `Libro`, con clave `{id_autor, isbn}`, relacionada con `Agente`.
+- ❌ **Incorrecto (L23)**: `Autoria` como entidad fuerte con una clave inventada `id_autoria` y dos relaciones 1:N, con `Autor` y con `Libro`: nada impide registrar dos veces al mismo autor en el mismo libro.
+- ❌ **Incorrecto (L23)**: dejar `escribe` como relación M:N y relacionar `Agente` con `Autor`: si un autor tiene agentes distintos para libros distintos, no se sabe cuál negoció cada libro.
+- ❌ **Incorrecto (M7, no L23)**: dejar `escribe` como relación M:N y no representar al agente: falta una relación requerida.
+
+Para distinguirlos de otros errores:
+
+- Si lo que se modela **no tiene identificador propio, pero la pareja se repite**, lo correcto es una entidad débil histórica, y el error es **L14** (Principio 24), no L22.
+- Si la relación que justifica la asociativa **no se modela en absoluto**, el error es **M7**, no L23.
+- Si la relación se convierte en una entidad débil **con un atributo de tiempo** en la clave parcial, sin que haya repeticiones, el error es **L13** (Principio 24), no L23.
+- Un mismo error no se penaliza dos veces: con **L22** no se añaden L14 ni L1, y con **L23** no se añaden L1 ni M4.
+
+
 ---
 
 ![Resumen Criterios de Evaluación - Examen Entidad Relación](Resumen%20Criterios%20de%20Evaluación%20-%20Examen%20Entidad%20Relación.md)
