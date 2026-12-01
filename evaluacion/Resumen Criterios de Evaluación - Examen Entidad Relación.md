@@ -107,3 +107,8 @@
 - **L20**: Relacionar una entidad externa con un subtipo cuando la relación era con el supertipo.
     
 - **L21**: Indicar incorrectamente las restricciones de la jerarquía (total/parcial, disjunta/solapada).
+
+#### f) Entidades asociativas:
+
+- **L22**: Modelar como entidad asociativa una entidad que tiene un identificador propio según los requisitos (debería ser una entidad normal, con ese identificador como clave).
+- **L23**: No modelar como entidad asociativa una relación M:N que tiene que relacionarse con otras entidades, representándola de otra forma: como entidad fuerte con una clave inventada, como entidad débil de las dos sin clave parcial, o conectando la otra entidad con uno de sus participantes (si la otra relación no se modela en absoluto, es M7).
