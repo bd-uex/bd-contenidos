@@ -1,0 +1,164 @@
+erdiagram VuelaBarato
+notation = crowsfoot
+
+entity Aeropuerto {
+    codigo_AP key
+    nombre
+}
+
+entity Ciudad {
+    codigo_ciudad key
+    nombre
+}
+
+entity Pais {
+    codigo_pais key
+    nombre
+}
+
+weak entity Terminal {
+    codigo_terminal partial-key
+    nombre
+}
+
+entity Ruta {
+    codigo_ruta key
+    distancia
+}
+
+weak entity Vuelo {
+    numero_vuelo partial-key
+    fecha partial-key
+    hora_salida
+    hora_llegada
+    estado
+}
+
+weak entity Asiento {
+    numero_asiento partial-key
+    precio
+}
+
+entity Ventaja {
+    codigo_ventaja key
+    descripcion
+}
+
+entity Avion {
+    matricula key
+    modelo
+    capacidad
+}
+
+entity Billete {
+    codigo_billete key
+    peticiones_especiales
+}
+
+entity Reserva {
+    localizador key
+    fecha_reserva
+    importe_pagado
+}
+
+entity Cliente {
+    id_cliente key
+    dni unique
+    email unique
+    nombre
+    apellido_1
+    apellido_2
+    telefono
+}
+
+hierarchy por_tipo Cliente partial overlapping
+
+entity Pasajero extends por_tipo {
+    id_cliente key
+    fecha_nacimiento
+}
+
+entity Comprador extends por_tipo {
+    id_cliente key
+    direccion_facturacion
+}
+
+entity Aerolinea {
+    codigo_aerolinea key
+    nombre
+    url
+}
+
+relationship ubicado_en {
+    Aeropuerto[0..N] -> Ciudad[1..1]
+}
+
+relationship pertenece_a {
+    Ciudad[0..N] -> Pais[1..1]
+}
+
+weak relationship pertenece {
+    Aeropuerto[1..1] -> Terminal[1..N]
+}
+
+relationship sale_de {
+    Terminal[1..1] -> Vuelo[0..N]
+}
+
+relationship llega_a {
+    Terminal[1..1] -> Vuelo[0..N]
+}
+
+relationship origen {
+    Aeropuerto[1..1] -> Ruta[0..N]
+}
+
+relationship destino {
+    Aeropuerto[1..1] -> Ruta[0..N]
+}
+
+relationship se_basa {
+    Ruta[1..1] -> Vuelo[0..N]
+}
+
+relationship conecta_con {
+    Vuelo[0..N|"Sale"] -> Vuelo[0..N|"Llega"]
+    tipo_conexion
+}
+
+weak relationship opera {
+    Aerolinea[1..1] -> Vuelo[0..N]
+}
+
+relationship realiza {
+    Vuelo[0..N] -> Avion[1..1]
+}
+
+relationship incluye {
+    Asiento[0..N] -> Ventaja[0..N]
+    precio
+}
+
+relationship corresponde_a {
+    Asiento[1..1] -> Billete[0..1]
+}
+
+relationship es_titular_de {
+    Pasajero[1..1] -> Billete[1..N]
+}
+
+relationship agrupa {
+    Reserva[1..1] -> Billete[1..N]
+}
+
+relationship pagada_por {
+    Comprador[1..1] -> Reserva[1..N]
+}
+
+relationship nacionalidad {
+    Pasajero[0..N] -> Pais[1..1]
+}
+
+weak relationship dispone {
+    Vuelo[1..1] -> Asiento[1..N]
+}
